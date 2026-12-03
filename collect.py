@@ -319,10 +319,86 @@ def write_summary_md(summary):
     SUMMARY_MD_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+# ---------- API 同期モード (SHA-256 リポジトリ対応) ----------
+# Visitor-Countor は SHA-256 形式のリポジトリで、GitHub ホステッドランナーの
+# git (SHA-1) では clone/fetch ができない (mismatched algorithms)。
+# そのため SYNC_REPO が設定されている場合は git を一切使わず、Contents API で
+# 年別データを取り込み、結果ファイルも Contents API で書き戻す。
+SYNC_REPO = os.environ.get("SYNC_REPO", "")
+SYNC_BRANCH = os.environ.get("SYNC_BRANCH", "main")
+
+
+def _raw_request(url, accept, method="GET", payload=None):
+    req = urllib.request.Request(url, method=method)
+    req.add_header("Accept", accept)
+    req.add_header("X-GitHub-Api-Version", "2022-11-28")
+    if TOKEN:
+        req.add_header("Authorization", f"Bearer {TOKEN}")
+    data = None
+    if payload is not None:
+        data = json.dumps(payload).encode("utf-8")
+        req.add_header("Content-Type", "application/json")
+    with urllib.request.urlopen(req, data=data) as res:
+        return res.read()
+
+
+def sync_download_years():
+    """SYNC_REPO の data/years/*.json をローカルへ取り込む。"""
+    import base64
+    YEARS_DIR.mkdir(parents=True, exist_ok=True)
+    try:
+        entries = api_get(f"/repos/{SYNC_REPO}/contents/data/years?ref={SYNC_BRANCH}")
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            print("同期: data/years がまだ無いため新規開始")
+            return
+        raise
+    for ent in entries:
+        if not ent.get("name", "").endswith(".json"):
+            continue
+        meta = json.loads(_raw_request(ent["url"], "application/vnd.github+json"))
+        content = base64.b64decode(meta["content"])
+        (YEARS_DIR / ent["name"]).write_bytes(content)
+        print(f"同期DL: data/years/{ent['name']}")
+
+
+def needs_upload(local_bytes, remote_bytes):
+    return remote_bytes != local_bytes
+
+
+def sync_upload():
+    """生成物を Contents API で書き戻す (変わったファイルだけ)。"""
+    import base64
+    candidates = [SUMMARY_MD_PATH, SUMMARY_JSON_PATH, SITE_DATA_PATH]
+    if YEARS_DIR.exists():
+        candidates += sorted(YEARS_DIR.glob("*.json"))
+    for path in candidates:
+        rel = path.relative_to(ROOT).as_posix()
+        local = path.read_bytes()
+        remote, sha = None, None
+        try:
+            meta = json.loads(_raw_request(f"{API}/repos/{SYNC_REPO}/contents/{rel}?ref={SYNC_BRANCH}", "application/vnd.github+json"))
+            sha = meta.get("sha")
+            remote = base64.b64decode(meta.get("content", ""))
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                raise
+        if not needs_upload(local, remote):
+            continue
+        payload = {"message": f"traffic: daily update {date.today().isoformat()} ({rel})",
+                   "content": base64.b64encode(local).decode("ascii"), "branch": SYNC_BRANCH}
+        if sha:
+            payload["sha"] = sha
+        _raw_request(f"{API}/repos/{SYNC_REPO}/contents/{rel}", "application/vnd.github+json", method="PUT", payload=payload)
+        print(f"同期UL: {rel}")
+
+
 def main():
     today = date.today()
     if not TOKEN:
         print("警告: トークン未設定。traffic は取得できません。", file=sys.stderr)
+    if SYNC_REPO:
+        sync_download_years()
     store = load_store()
     repos = list_repos()
     print(f"対象リポジトリ: {len(repos)} 件 (新規含む全件を毎回再取得)")
@@ -359,6 +435,8 @@ def main():
     SITE_DATA_PATH.write_text(json.dumps(build_site_data(summary, store), ensure_ascii=False), encoding="utf-8")
     t = summary["cumulative_total"]
     print(f"累計: views={t['views']} uniques={t['uniques']} clones={t['clones']} / リポジトリ {len(summary['per_repo'])} 件")
+    if SYNC_REPO:
+        sync_upload()
     return 0
 
 
