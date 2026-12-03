@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Traffic 累計 — sc8z35a-collab</title>
+<style>
+  :root{--bg:#fff;--fg:#1f2328;--mut:#656d76;--bd:#d1d9e0;--card:#f6f8fa;--acc:#0969da}
+  @media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--mut:#9198a1;--bd:#30363d;--card:#161b22;--acc:#4493f8}}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
+  main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+  h1{font-size:22px;margin:8px 0 2px} .sub{color:var(--mut);font-size:13px;margin-bottom:18px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:22px}
+  .card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px}
+  .card .n{font-size:26px;font-weight:700} .card .l{color:var(--mut);font-size:12px;margin-top:2px}
+  h2{font-size:16px;margin:24px 0 8px}
+  input[type=search]{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);font-size:14px;margin-bottom:10px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{border-bottom:1px solid var(--bd);padding:7px 8px;text-align:right;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left;white-space:normal;word-break:break-all}
+  th{cursor:pointer;user-select:none;color:var(--mut);font-weight:600}
+  a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{overflow-x:auto} canvas{width:100%;height:180px;display:block}
+  .note{color:var(--mut);font-size:12px;margin-top:14px;line-height:1.6}
+  #detail{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-top:14px;display:none}
+  .badge{display:inline-block;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:1px 9px;font-size:11px;color:var(--mut);margin-left:6px}
+</style>
+</head>
+<body>
+<main>
+  <h1>GitHub Traffic 累計ダッシュボード</h1>
+  <div class="sub" id="meta">読み込み中…</div>
+
+  <div class="cards" id="cards"></div>
+
+  <h2>日別推移（直近90日・全リポジトリ合計）</h2>
+  <canvas id="chart"></canvas>
+
+  <h2>年別合計</h2>
+  <div class="wrap"><table id="yearly"><thead><tr><th>年</th><th>Views</th><th>Unique</th><th>Clones</th></tr></thead><tbody></tbody></table></div>
+
+  <h2>リポジトリ一覧（累計）</h2>
+  <input type="search" id="q" placeholder="リポジトリ名で検索…">
+  <div class="wrap"><table id="repos">
+    <thead><tr>
+      <th data-k="name">リポジトリ</th><th data-k="views">Views</th><th data-k="uniques">Unique</th>
+      <th data-k="clones">Clones</th><th data-k="days_recorded">記録日数</th><th data-k="first_seen">計測開始</th>
+    </tr></thead><tbody></tbody>
+  </table></div>
+
+  <div id="detail"></div>
+
+  <p class="note">
+    毎日 00:10 JST に自動更新。データは日付単位で記録され、二重計上はありません（同じ日は上書き方式）。<br>
+    新規リポジトリは次回更新から自動で一覧に追加されます。保持期間は直近40年分です。<br>
+    ※ Unique visitors は日・リポジトリをまたいだ同一人物の重複排除ができないため「延べ人数」です。Views は純粋な累計です。
+  </p>
+</main>
+<script>
+let DATA=null, sortKey="views", sortAsc=false;
+// --- キャッシュ: 読み込み時に一度だけ構築し、検索/並び替えで再計算しない ---
+let ROWS=[];          // per_repo を配列化したもの (不変)
+let sortedRows=null;  // 現在のソート済み ROWS のコピー
+let sortedKey=null;   // sortedRows がどのソート条件で作られたか
+let CHART_DAYS=[];    // グラフ用: 直近90日の [date, values] と最大値
+let CHART_MAX=1;
+const fmt=n=>Number(n||0).toLocaleString("ja-JP");
+function debounce(fn,ms){ let t; return (...a)=>{ clearTimeout(t); t=setTimeout(()=>fn(...a),ms); }; }
+
+async function load(){
+  try{ DATA=await (await fetch("data.json",{cache:"no-store"})).json(); }
+  catch(e){ document.getElementById("meta").textContent="data.json がまだありません（初回収集の完了後に表示されます）"; return; }
+  // 一度だけ構築するキャッシュ
+  ROWS=Object.entries(DATA.per_repo||{}).map(([name,r])=>({name,...r}));
+  CHART_DAYS=Object.entries(DATA.daily||{}).sort().slice(-90);
+  CHART_MAX=Math.max(...CHART_DAYS.map(d=>d[1].views),1);
+  const t=DATA.cumulative_total||{};
+  document.getElementById("meta").innerHTML=
+    `<a href="https://github.com/${DATA.owner}">${DATA.owner}</a> の全リポジトリ集計 ／ 記録開始: ${DATA.tracking_since||"-"} ／ 最終更新: ${(DATA.generated_at||"").replace("T"," ").slice(0,16)} UTC`;
+  const cards=[["総閲覧数 (Views)",t.views],["総閲覧者数 (Unique・延べ)",t.uniques],["総クローン数",t.clones],["リポジトリ数",ROWS.length]];
+  document.getElementById("cards").innerHTML=cards.map(c=>`<div class="card"><div class="n">${fmt(c[1])}</div><div class="l">${c[0]}</div></div>`).join("");
+  document.querySelector("#yearly tbody").innerHTML=
+    Object.entries(DATA.yearly||{}).sort().map(([y,v])=>`<tr><td>${y}</td><td>${fmt(v.views)}</td><td>${fmt(v.uniques)}</td><td>${fmt(v.clones)}</td></tr>`).join("");
+  renderRepos(); drawChart();
+}
+
+function getSortedRows(){
+  const key=sortKey+"|"+(sortAsc?"1":"0");
+  if(sortedRows&&sortedKey===key) return sortedRows;  // ソート条件が同じなら再ソートしない
+  sortedRows=ROWS.slice().sort((a,b)=>{
+    const x=a[sortKey],y=b[sortKey];
+    return (typeof x==="string" ? String(x).localeCompare(String(y)) : (x||0)-(y||0))*(sortAsc?1:-1);
+  });
+  sortedKey=key;
+  return sortedRows;
+}
+
+function renderRepos(){
+  const q=(document.getElementById("q").value||"").toLowerCase();
+  const rows=q ? getSortedRows().filter(r=>r.name.toLowerCase().includes(q)) : getSortedRows();
+  // 一括で文字列を構築してから一度だけ innerHTML に入れる (DOM 操作は1回)
+  let html="";
+  for(const r of rows){
+    html+=`<tr data-name="${r.name}"><td><a href="https://github.com/${r.name}" target="_blank" rel="noopener">${r.name.split("/")[1]||r.name}</a></td><td>${fmt(r.views)}</td><td>${fmt(r.uniques)}</td><td>${fmt(r.clones)}</td><td>${fmt(r.days_recorded)}</td><td>${r.first_seen||"-"}</td></tr>`;
+  }
+  document.querySelector("#repos tbody").innerHTML=html;
+}
+
+function showDetail(name){
+  const d=document.getElementById("detail"); const r=(DATA.per_repo||{})[name]||{};
+  const recent=Object.entries((DATA.repo_recent_daily||{})[name]||{}).sort().slice(-14).reverse();
+  const years=Object.entries(r.yearly||{}).sort().reverse();
+  d.style.display="block";
+  d.innerHTML=`<strong>${name}</strong><span class="badge">累計 Views ${fmt(r.views)}</span><span class="badge">計測開始 ${r.first_seen||"-"}</span>
+    <h2>年別</h2><div class="wrap"><table><thead><tr><th>年</th><th>Views</th><th>Unique</th><th>Clones</th></tr></thead><tbody>
+    ${years.map(([y,v])=>`<tr><td>${y}</td><td>${fmt(v.views)}</td><td>${fmt(v.uniques)}</td><td>${fmt(v.clones)}</td></tr>`).join("")}</tbody></table></div>
+    <h2>直近14日</h2><div class="wrap"><table><thead><tr><th>日付</th><th>Views</th><th>Unique</th><th>Clones</th></tr></thead><tbody>
+    ${recent.map(([dt,v])=>`<tr><td>${dt}</td><td>${fmt(v.views)}</td><td>${fmt(v.uniques)}</td><td>${fmt(v.clones)}</td></tr>`).join("")||'<tr><td colspan="4">データなし</td></tr>'}</tbody></table></div>`;
+  d.scrollIntoView({behavior:"smooth"});
+}
+
+function drawChart(){
+  if(!DATA||!CHART_DAYS.length) return;
+  const cv=document.getElementById("chart");
+  // devicePixelRatio 対応: 実ピクセルで描いて Retina でも鮮明に
+  const dpr=window.devicePixelRatio||1;
+  const W=cv.clientWidth, H=cv.clientHeight||180;
+  if(!W) return;
+  const pw=Math.round(W*dpr), ph=Math.round(H*dpr);
+  if(cv.width!==pw||cv.height!==ph){ cv.width=pw; cv.height=ph; }
+  const ctx=cv.getContext("2d");
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const P=18, LP=44, max=CHART_MAX, days=CHART_DAYS;  // P=上下余白, LP=左ラベル幅 (CSSピクセル基準)
+  const cs=getComputedStyle(document.documentElement);
+  ctx.clearRect(0,0,W,H); ctx.strokeStyle=cs.getPropertyValue("--bd"); ctx.fillStyle=cs.getPropertyValue("--mut"); ctx.font="11px system-ui"; ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){const y=P+(H-2*P)*i/4;ctx.beginPath();ctx.moveTo(LP,y);ctx.lineTo(W-4,y);ctx.stroke();ctx.fillText(fmt(Math.round(max*(1-i/4))),2,y+4);}
+  ctx.strokeStyle=cs.getPropertyValue("--acc"); ctx.lineWidth=1.5; ctx.beginPath();
+  days.forEach((d,i)=>{const x=LP+(W-LP-4)*i/Math.max(days.length-1,1), y=H-P-(H-2*P)*d[1].views/max; i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+  ctx.stroke();
+}
+
+// 検索入力は 150ms debounce (打つたびに再描画しない)
+document.getElementById("q").addEventListener("input",debounce(renderRepos,150));
+// 行クリックは tbody へのイベント委譲で一度だけ登録 (行ごとのリスナーを付けない)
+document.querySelector("#repos tbody").addEventListener("click",e=>{
+  if(e.target.closest("a")) return;  // リポジトリへのリンクは通常遷移させる
+  const tr=e.target.closest("tr[data-name]");
+  if(tr) showDetail(tr.dataset.name);
+});
+document.querySelectorAll("#repos th").forEach(th=>th.addEventListener("click",()=>{const k=th.dataset.k; if(sortKey===k)sortAsc=!sortAsc; else{sortKey=k;sortAsc=false;} renderRepos();}));
+// リサイズ時は debounce して再描画
+window.addEventListener("resize",debounce(drawChart,150));
+load();
+</script>
+</body>
+</html>
