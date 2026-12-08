@@ -1,6 +1,6 @@
 {
  "owner": "sc8z35a-collab",
- "generated_at": "2026-12-08T04:16:00.368534+00:00",
+ "generated_at": "2026-12-08T11:38:51.903599+00:00",
  "tracking_since": "2026-11-09",
  "retention_years": 40,
  "cumulative_total": {
@@ -1619,6 +1619,20 @@
    "uniques": 0,
    "clones": 0,
    "unique_cloners": 0
+  }
+ },
+ "monthly": {
+  "2026-11": {
+   "views": 244,
+   "uniques": 39,
+   "clones": 6652,
+   "unique_cloners": 2693
+  },
+  "2026-12": {
+   "views": 186,
+   "uniques": 47,
+   "clones": 2774,
+   "unique_cloners": 1183
   }
  },
  "yearly": {

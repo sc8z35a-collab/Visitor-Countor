@@ -1,156 +1,417 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GitHub Traffic 累計 — sc8z35a-collab</title>
-<style>
-  :root{--bg:#fff;--fg:#1f2328;--mut:#656d76;--bd:#d1d9e0;--card:#f6f8fa;--acc:#0969da}
-  @media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--mut:#9198a1;--bd:#30363d;--card:#161b22;--acc:#4493f8}}
-  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
-  main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
-  h1{font-size:22px;margin:8px 0 2px} .sub{color:var(--mut);font-size:13px;margin-bottom:18px}
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:22px}
-  .card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px}
-  .card .n{font-size:26px;font-weight:700} .card .l{color:var(--mut);font-size:12px;margin-top:2px}
-  h2{font-size:16px;margin:24px 0 8px}
-  input[type=search]{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);font-size:14px;margin-bottom:10px}
-  table{width:100%;border-collapse:collapse;font-size:13px}
-  th,td{border-bottom:1px solid var(--bd);padding:7px 8px;text-align:right;white-space:nowrap}
-  th:first-child,td:first-child{text-align:left;white-space:normal;word-break:break-all}
-  th{cursor:pointer;user-select:none;color:var(--mut);font-weight:600}
-  a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
-  .wrap{overflow-x:auto} canvas{width:100%;height:180px;display:block}
-  .note{color:var(--mut);font-size:12px;margin-top:14px;line-height:1.6}
-  #detail{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-top:14px;display:none}
-  .badge{display:inline-block;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:1px 9px;font-size:11px;color:var(--mut);margin-left:6px}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") document.querySelector('meta[name="color-scheme"]').content = s;
+    } catch {}
+  </script>
+  <title>GitHub Traffic Analytics — sc8z35a-collab</title>
+  <meta name="description" content="GitHub 全リポジトリの閲覧数・閲覧者数・クローン数・ユニーククローンを毎日自動集計し、高精細グラフ・ヒートマップ・面積マップで可視化する軽量アナリティクスダッシュボード。">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d9488'/%3E%3Cpath d='M6 21l5-7 5 4 5-9 5 5' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="modulepreload" href="charts.js">
 </head>
 <body>
-<main>
-  <h1>GitHub Traffic 累計ダッシュボード</h1>
-  <div class="sub" id="meta">読み込み中…</div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M3 16.5L8.2 10.8L12.6 14.2L17.4 6.5L21 10.2" stroke="var(--c-views)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3 19.5H21" stroke="var(--c-clones)" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.7"/>
+            <circle cx="17.4" cy="6.5" r="2.3" fill="var(--c-views)"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>GitHub Traffic Analytics</h1>
+          <div class="meta-line" id="header-meta">データを読み込み中…</div>
+        </div>
+      </div>
 
-  <div class="cards" id="cards"></div>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="btn-export-csv-top" title="表示中の一覧をCSVダウンロード">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          <span>CSV</span>
+        </button>
+        <button type="button" class="icon-btn icon-only" id="shortcuts-open-btn" aria-label="キーボードショートカットを表示" title="ショートカット (?)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 014.8.8c0 1.7-2.3 2.2-2.3 3.7"/><circle cx="12" cy="17.3" r="0.7" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button type="button" class="icon-btn icon-only" id="theme-toggle" aria-label="カラーテーマを切り替え" title="ライト / ダーク切替 (T)">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z"/></svg>
+        </button>
+      </div>
+    </header>
 
-  <h2>日別推移（直近90日・全リポジトリ合計）</h2>
-  <canvas id="chart"></canvas>
+    <div id="error-banner" class="error-banner" role="alert"></div>
 
-  <h2>年別合計</h2>
-  <div class="wrap"><table id="yearly"><thead><tr><th>年</th><th>Views</th><th>Unique</th><th>Clones</th></tr></thead><tbody></tbody></table></div>
+    <main>
+      <!-- Section 1: KPI Command Strip -->
+      <section class="kpi-grid" aria-label="累計トラフィック概要">
+        <button type="button" class="kpi-card" data-metric="views" aria-pressed="true">
+          <div class="kpi-top">
+            <span class="kpi-label"><span class="swatch-dot"></span>総閲覧数 (Views)</span>
+            <span class="delta-badge flat">--</span>
+          </div>
+          <div class="kpi-main-row"><div class="kpi-value">--</div><div class="kpi-ring" aria-hidden="true"></div></div>
+          <div class="kpi-meta"><span class="kpi-meta-left mono">--</span><span class="kpi-meta-right mono">--</span></div>
+          <canvas class="kpi-spark" aria-hidden="true"></canvas>
+        </button>
 
-  <h2>リポジトリ一覧（累計）</h2>
-  <input type="search" id="q" placeholder="リポジトリ名で検索…">
-  <div class="wrap"><table id="repos">
-    <thead><tr>
-      <th data-k="name">リポジトリ</th><th data-k="views">Views</th><th data-k="uniques">Unique</th>
-      <th data-k="clones">Clones</th><th data-k="days_recorded">記録日数</th><th data-k="first_seen">計測開始</th>
-    </tr></thead><tbody></tbody>
-  </table></div>
+        <button type="button" class="kpi-card" data-metric="uniques" aria-pressed="false">
+          <div class="kpi-top">
+            <span class="kpi-label"><span class="swatch-dot"></span>閲覧者数 (Unique)</span>
+            <span class="delta-badge flat">--</span>
+          </div>
+          <div class="kpi-main-row"><div class="kpi-value">--</div><div class="kpi-ring" aria-hidden="true"></div></div>
+          <div class="kpi-meta"><span class="kpi-meta-left mono">--</span><span class="kpi-meta-right mono">--</span></div>
+          <canvas class="kpi-spark" aria-hidden="true"></canvas>
+        </button>
 
-  <div id="detail"></div>
+        <button type="button" class="kpi-card" data-metric="clones" aria-pressed="false">
+          <div class="kpi-top">
+            <span class="kpi-label"><span class="swatch-dot"></span>総クローン数 (Clones)</span>
+            <span class="delta-badge flat">--</span>
+          </div>
+          <div class="kpi-main-row"><div class="kpi-value">--</div><div class="kpi-ring" aria-hidden="true"></div></div>
+          <div class="kpi-meta"><span class="kpi-meta-left mono">--</span><span class="kpi-meta-right mono">--</span></div>
+          <canvas class="kpi-spark" aria-hidden="true"></canvas>
+        </button>
 
-  <p class="note">
-    毎日 00:10 JST に自動更新。データは日付単位で記録され、二重計上はありません（同じ日は上書き方式）。<br>
-    新規リポジトリは次回更新から自動で一覧に追加されます。保持期間は直近40年分です。<br>
-    ※ Unique visitors は日・リポジトリをまたいだ同一人物の重複排除ができないため「延べ人数」です。Views は純粋な累計です。
-  </p>
-</main>
-<script>
-let DATA=null, sortKey="views", sortAsc=false;
-// --- キャッシュ: 読み込み時に一度だけ構築し、検索/並び替えで再計算しない ---
-let ROWS=[];          // per_repo を配列化したもの (不変)
-let sortedRows=null;  // 現在のソート済み ROWS のコピー
-let sortedKey=null;   // sortedRows がどのソート条件で作られたか
-let CHART_DAYS=[];    // グラフ用: 直近90日の [date, values] と最大値
-let CHART_MAX=1;
-const fmt=n=>Number(n||0).toLocaleString("ja-JP");
-function debounce(fn,ms){ let t; return (...a)=>{ clearTimeout(t); t=setTimeout(()=>fn(...a),ms); }; }
+        <button type="button" class="kpi-card" data-metric="unique_cloners" aria-pressed="false">
+          <div class="kpi-top">
+            <span class="kpi-label"><span class="swatch-dot"></span>ユニーククローン</span>
+            <span class="delta-badge flat">--</span>
+          </div>
+          <div class="kpi-main-row"><div class="kpi-value">--</div><div class="kpi-ring" aria-hidden="true"></div></div>
+          <div class="kpi-meta"><span class="kpi-meta-left mono">--</span><span class="kpi-meta-right mono">--</span></div>
+          <canvas class="kpi-spark" aria-hidden="true"></canvas>
+        </button>
+      </section>
 
-async function load(){
-  try{ DATA=await (await fetch("data.json",{cache:"no-store"})).json(); }
-  catch(e){ document.getElementById("meta").textContent="data.json がまだありません（初回収集の完了後に表示されます）"; return; }
-  // 一度だけ構築するキャッシュ
-  ROWS=Object.entries(DATA.per_repo||{}).map(([name,r])=>({name,...r}));
-  CHART_DAYS=Object.entries(DATA.daily||{}).sort().slice(-90);
-  CHART_MAX=Math.max(...CHART_DAYS.map(d=>d[1].views),1);
-  const t=DATA.cumulative_total||{};
-  document.getElementById("meta").innerHTML=
-    `<a href="https://github.com/${DATA.owner}">${DATA.owner}</a> の全リポジトリ集計 ／ 記録開始: ${DATA.tracking_since||"-"} ／ 最終更新: ${(DATA.generated_at||"").replace("T"," ").slice(0,16)} UTC`;
-  const cards=[["総閲覧数 (Views)",t.views],["総閲覧者数 (Unique・延べ)",t.uniques],["総クローン数",t.clones],["リポジトリ数",ROWS.length]];
-  document.getElementById("cards").innerHTML=cards.map(c=>`<div class="card"><div class="n">${fmt(c[1])}</div><div class="l">${c[0]}</div></div>`).join("");
-  document.querySelector("#yearly tbody").innerHTML=
-    Object.entries(DATA.yearly||{}).sort().map(([y,v])=>`<tr><td>${y}</td><td>${fmt(v.views)}</td><td>${fmt(v.uniques)}</td><td>${fmt(v.clones)}</td></tr>`).join("");
-  renderRepos(); drawChart();
-}
+      <!-- Section 2: Hero Interactive Telemetry Studio -->
+      <section class="panel section-block" aria-labelledby="hero-chart-heading">
+        <div class="panel-head">
+          <div class="panel-title-wrap">
+            <h2 id="hero-chart-heading">トラフィック推移テレメトリ</h2>
+            <p class="panel-sub">自動2軸マルチ系列 · ドラッグ範囲ズーム · ホバーで当日の上位リポジトリ内訳を表示</p>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn-xs" id="btn-reset-zoom" hidden>ズーム解除</button>
+            <button type="button" class="icon-btn" id="btn-export-png" title="高解像度PNGを保存">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5-8 8"/></svg>
+              <span>PNG保存</span>
+            </button>
+          </div>
+        </div>
 
-function getSortedRows(){
-  const key=sortKey+"|"+(sortAsc?"1":"0");
-  if(sortedRows&&sortedKey===key) return sortedRows;  // ソート条件が同じなら再ソートしない
-  sortedRows=ROWS.slice().sort((a,b)=>{
-    const x=a[sortKey],y=b[sortKey];
-    return (typeof x==="string" ? String(x).localeCompare(String(y)) : (x||0)-(y||0))*(sortAsc?1:-1);
-  });
-  sortedKey=key;
-  return sortedRows;
-}
+        <div class="chart-toolbar">
+          <div class="toolbar-group" role="group" aria-label="表示指標">
+            <button type="button" class="series-pill" data-series="views" aria-pressed="true"><span class="swatch-dot"></span>Views</button>
+            <button type="button" class="series-pill" data-series="uniques" aria-pressed="false"><span class="swatch-dot"></span>Unique</button>
+            <button type="button" class="series-pill" data-series="clones" aria-pressed="true"><span class="swatch-dot"></span>Clones</button>
+            <button type="button" class="series-pill" data-series="unique_cloners" aria-pressed="false"><span class="swatch-dot"></span>U.Cloners</button>
+          </div>
 
-function renderRepos(){
-  const q=(document.getElementById("q").value||"").toLowerCase();
-  const rows=q ? getSortedRows().filter(r=>r.name.toLowerCase().includes(q)) : getSortedRows();
-  // 一括で文字列を構築してから一度だけ innerHTML に入れる (DOM 操作は1回)
-  let html="";
-  for(const r of rows){
-    html+=`<tr data-name="${r.name}"><td><a href="https://github.com/${r.name}" target="_blank" rel="noopener">${r.name.split("/")[1]||r.name}</a></td><td>${fmt(r.views)}</td><td>${fmt(r.uniques)}</td><td>${fmt(r.clones)}</td><td>${fmt(r.days_recorded)}</td><td>${r.first_seen||"-"}</td></tr>`;
-  }
-  document.querySelector("#repos tbody").innerHTML=html;
-}
+          <div class="toolbar-group">
+            <div class="segmented" role="group" aria-label="グラフ形式">
+              <button type="button" class="seg-btn" data-chart-mode="area" aria-pressed="true">曲線</button>
+              <button type="button" class="seg-btn" data-chart-mode="split" aria-pressed="false">2レーン</button>
+              <button type="button" class="seg-btn" data-chart-mode="bar" aria-pressed="false">バー</button>
+              <button type="button" class="seg-btn" data-chart-mode="cumulative" aria-pressed="false">累積</button>
+            </div>
+            <button type="button" class="toggle-chip" id="toggle-ma" aria-pressed="true" title="7日移動平均線を表示"><span class="dash-line" aria-hidden="true"></span><span>7日平均</span></button>
+            <button type="button" class="toggle-chip" id="toggle-norm" aria-pressed="false" title="各系列を0-100%で正規化比較"><span>正規化 %</span></button>
+            <div class="segmented" role="group" aria-label="表示期間">
+              <button type="button" class="seg-btn" data-range="7" aria-pressed="false">7D</button>
+              <button type="button" class="seg-btn" data-range="14" aria-pressed="false">14D</button>
+              <button type="button" class="seg-btn" data-range="30" aria-pressed="false">30D</button>
+              <button type="button" class="seg-btn" data-range="90" aria-pressed="false">90D</button>
+              <button type="button" class="seg-btn" data-range="365" aria-pressed="false">1Y</button>
+              <button type="button" class="seg-btn" data-range="all" aria-pressed="true">ALL</button>
+            </div>
+          </div>
+        </div>
 
-function showDetail(name){
-  const d=document.getElementById("detail"); const r=(DATA.per_repo||{})[name]||{};
-  const recent=Object.entries((DATA.repo_recent_daily||{})[name]||{}).sort().slice(-14).reverse();
-  const years=Object.entries(r.yearly||{}).sort().reverse();
-  d.style.display="block";
-  d.innerHTML=`<strong>${name}</strong><span class="badge">累計 Views ${fmt(r.views)}</span><span class="badge">計測開始 ${r.first_seen||"-"}</span>
-    <h2>年別</h2><div class="wrap"><table><thead><tr><th>年</th><th>Views</th><th>Unique</th><th>Clones</th></tr></thead><tbody>
-    ${years.map(([y,v])=>`<tr><td>${y}</td><td>${fmt(v.views)}</td><td>${fmt(v.uniques)}</td><td>${fmt(v.clones)}</td></tr>`).join("")}</tbody></table></div>
-    <h2>直近14日</h2><div class="wrap"><table><thead><tr><th>日付</th><th>Views</th><th>Unique</th><th>Clones</th></tr></thead><tbody>
-    ${recent.map(([dt,v])=>`<tr><td>${dt}</td><td>${fmt(v.views)}</td><td>${fmt(v.uniques)}</td><td>${fmt(v.clones)}</td></tr>`).join("")||'<tr><td colspan="4">データなし</td></tr>'}</tbody></table></div>`;
-  d.scrollIntoView({behavior:"smooth"});
-}
+        <div class="chart-stage" id="main-chart-stage">
+          <canvas id="main-chart" aria-label="日別トラフィック推移グラフ"></canvas>
+          <div class="chart-tooltip" id="main-chart-tooltip" role="tooltip"></div>
+        </div>
 
-function drawChart(){
-  if(!DATA||!CHART_DAYS.length) return;
-  const cv=document.getElementById("chart");
-  // devicePixelRatio 対応: 実ピクセルで描いて Retina でも鮮明に
-  const dpr=window.devicePixelRatio||1;
-  const W=cv.clientWidth, H=cv.clientHeight||180;
-  if(!W) return;
-  const pw=Math.round(W*dpr), ph=Math.round(H*dpr);
-  if(cv.width!==pw||cv.height!==ph){ cv.width=pw; cv.height=ph; }
-  const ctx=cv.getContext("2d");
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  const P=18, LP=44, max=CHART_MAX, days=CHART_DAYS;  // P=上下余白, LP=左ラベル幅 (CSSピクセル基準)
-  const cs=getComputedStyle(document.documentElement);
-  ctx.clearRect(0,0,W,H); ctx.strokeStyle=cs.getPropertyValue("--bd"); ctx.fillStyle=cs.getPropertyValue("--mut"); ctx.font="11px system-ui"; ctx.lineWidth=1;
-  for(let i=0;i<=4;i++){const y=P+(H-2*P)*i/4;ctx.beginPath();ctx.moveTo(LP,y);ctx.lineTo(W-4,y);ctx.stroke();ctx.fillText(fmt(Math.round(max*(1-i/4))),2,y+4);}
-  ctx.strokeStyle=cs.getPropertyValue("--acc"); ctx.lineWidth=1.5; ctx.beginPath();
-  days.forEach((d,i)=>{const x=LP+(W-LP-4)*i/Math.max(days.length-1,1), y=H-P-(H-2*P)*d[1].views/max; i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
-  ctx.stroke();
-}
+        <div class="chart-hint">
+          <div class="chart-stats-strip">
+            <div class="mini-stat"><span class="mini-stat-label" id="stat-period-label">期間合計</span><span class="mini-stat-val" id="stat-period-total">--</span></div>
+            <div class="mini-stat"><span class="mini-stat-label">日平均</span><span class="mini-stat-val" id="stat-period-avg">--</span></div>
+            <div class="mini-stat"><span class="mini-stat-label">ピーク日</span><span class="mini-stat-val" id="stat-period-peak">--</span></div>
+            <div class="mini-stat"><span class="mini-stat-label">アクティブ日数</span><span class="mini-stat-val" id="stat-period-active">--</span></div>
+          </div>
+          <div class="brush-banner" id="brush-banner">
+            <span id="brush-text"></span>
+            <button type="button" class="btn-xs" id="btn-apply-zoom" hidden>この範囲にズーム</button>
+            <button type="button" class="btn-xs" id="btn-clear-brush">解除</button>
+          </div>
+        </div>
+      </section>
 
-// 検索入力は 150ms debounce (打つたびに再描画しない)
-document.getElementById("q").addEventListener("input",debounce(renderRepos,150));
-// 行クリックは tbody へのイベント委譲で一度だけ登録 (行ごとのリスナーを付けない)
-document.querySelector("#repos tbody").addEventListener("click",e=>{
-  if(e.target.closest("a")) return;  // リポジトリへのリンクは通常遷移させる
-  const tr=e.target.closest("tr[data-name]");
-  if(tr) showDetail(tr.dataset.name);
-});
-document.querySelectorAll("#repos th").forEach(th=>th.addEventListener("click",()=>{const k=th.dataset.k; if(sortKey===k)sortAsc=!sortAsc; else{sortKey=k;sortAsc=false;} renderRepos();}));
-// リサイズ時は debounce して再描画
-window.addEventListener("resize",debounce(drawChart,150));
-load();
-</script>
+      <!-- Section 3: Activity Heatmap + Composition & Weekday Rhythm -->
+      <section class="analytics-grid" aria-label="アクティビティ密度と構成比">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title-wrap">
+              <h2>アクティビティヒートマップ</h2>
+              <p class="panel-sub">指標: <strong id="heatmap-metric-label">Views</strong> · マスをクリックすると当日の内訳を表示</p>
+            </div>
+            <select id="heatmap-year" aria-label="ヒートマップの表示年" class="icon-btn" hidden></select>
+          </div>
+          <div class="heatmap-stage" id="heatmap-stage">
+            <canvas id="heatmap-canvas" aria-label="日別アクティビティヒートマップ"></canvas>
+            <div class="chart-tooltip" id="heatmap-tooltip" role="tooltip"></div>
+          </div>
+          <div class="heatmap-footer">
+            <span>色の濃さは選択指標の日別強度（分位ベース）</span>
+            <div class="heat-legend" id="heat-legend" aria-hidden="true">
+              <span>少</span><span class="heat-swatch"></span><span class="heat-swatch"></span><span class="heat-swatch"></span><span class="heat-swatch"></span><span class="heat-swatch"></span><span>多</span>
+            </div>
+          </div>
+          <div class="day-spotlight">
+            <div class="day-spotlight-head"><span id="spotlight-date">日付をクリックして内訳を表示</span><span class="mono" id="spotlight-total"></span></div>
+            <div class="day-chips" id="spotlight-chips"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title-wrap">
+              <h2>構成比 &amp; 曜日別リズム</h2>
+              <p class="panel-sub">上位リポジトリ占有率と曜日ごとの平均トレンド</p>
+            </div>
+          </div>
+          <div class="composition-layout">
+            <div class="donut-wrap">
+              <canvas id="donut-canvas" aria-label="上位リポジトリ構成比ドーナツグラフ"></canvas>
+              <div class="donut-center"><div class="donut-center-val" id="donut-center-val">--</div><div class="donut-center-label" id="donut-center-label">合計</div></div>
+            </div>
+            <div class="donut-legend" id="donut-legend" aria-label="構成比凡例"></div>
+          </div>
+          <div class="weekday-divider">
+            <div class="weekday-head"><h3>曜日別平均</h3><span id="weekday-peak-note">--</span></div>
+            <div class="weekday-stage" id="weekday-stage">
+              <canvas id="weekday-canvas" aria-label="曜日別平均グラフ"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Top Repositories (Bars ⇄ Treemap ⇄ 2D Bubble Matrix) + Multi-Repo Comparison -->
+      <section class="leaderboard-grid" aria-label="トップリポジトリとリポジトリ比較">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title-wrap">
+              <h2>リポジトリ・インパクト</h2>
+              <p class="panel-sub">指標: <strong id="leaderboard-metric-label">Views</strong> · クリックで詳細を表示</p>
+            </div>
+            <div class="segmented" role="group" aria-label="表示形式">
+              <button type="button" class="seg-btn" data-top-view="bars" aria-pressed="true">ランキング</button>
+              <button type="button" class="seg-btn" data-top-view="treemap" aria-pressed="false">面積マップ</button>
+              <button type="button" class="seg-btn" data-top-view="bubble" aria-pressed="false">バブル分布</button>
+            </div>
+          </div>
+          <div class="bar-stage" id="top-bars-stage">
+            <canvas id="top-bars-canvas" aria-label="リポジトリ別ランキングおよび面積マップ"></canvas>
+            <div class="chart-tooltip" id="top-bars-tooltip" role="tooltip"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title-wrap">
+              <h2>リポジトリ比較（直近30日）</h2>
+              <p class="panel-sub">最大5リポジトリの日別推移を重ねて比較</p>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="btn-xs" id="btn-compare-top3">上位3件を比較</button>
+              <button type="button" class="btn-xs" id="btn-compare-clear">クリア</button>
+            </div>
+          </div>
+          <div class="compare-chips" id="compare-chips"></div>
+          <div class="compare-stage" id="compare-stage">
+            <canvas id="compare-canvas" aria-label="複数リポジトリ日別比較グラフ"></canvas>
+            <div class="chart-tooltip" id="compare-tooltip" role="tooltip"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Macro Archive (Monthly / Yearly) -->
+      <section class="panel section-block deferred-section-sm" aria-labelledby="macro-heading">
+        <div class="panel-head">
+          <div class="panel-title-wrap">
+            <h2 id="macro-heading">月別・年別アーカイブ</h2>
+            <p class="panel-sub">最大40年分の長期トレンドを集約表示</p>
+          </div>
+          <div class="segmented" role="group" aria-label="集計粒度">
+            <button type="button" class="seg-btn" data-macro="monthly" aria-pressed="true">月別</button>
+            <button type="button" class="seg-btn" data-macro="yearly" aria-pressed="false">年別</button>
+          </div>
+        </div>
+        <div class="macro-grid">
+          <div class="macro-stage" id="macro-stage">
+            <canvas id="macro-canvas" aria-label="月別・年別トラフィック棒グラフ"></canvas>
+            <div class="chart-tooltip" id="macro-tooltip" role="tooltip"></div>
+          </div>
+          <div class="table-scroller" role="region" aria-labelledby="macro-heading" tabindex="0">
+            <table class="data-table compact" id="macro-table">
+              <caption>月別・年別トラフィック集計表</caption>
+              <thead><tr><th scope="col" class="col-left" id="macro-period-th">年月</th><th scope="col">Views</th><th scope="col">Unique</th><th scope="col">Clones</th><th scope="col">U.Cloners</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Accessible Sortable Repository Explorer -->
+      <section class="panel section-block deferred-section" aria-labelledby="explorer-heading">
+        <div class="panel-head">
+          <div class="panel-title-wrap">
+            <h2 id="explorer-heading">リポジトリ一覧（全期間累計）</h2>
+            <p class="panel-sub">行をクリックで詳細モーダルを表示 · チェックボックスで比較チャートへ追加</p>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn-xs" id="btn-export-csv">CSV出力</button>
+            <button type="button" class="btn-xs" id="btn-export-json">JSON出力</button>
+          </div>
+        </div>
+
+        <div class="explorer-controls">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="search" id="repo-search" class="search-input" placeholder="リポジトリ名・言語で絞り込み…" aria-label="リポジトリを検索">
+            <span class="kbd-hint" aria-hidden="true">/</span>
+          </div>
+          <div class="filter-pills" role="group" aria-label="クイックフィルター">
+            <button type="button" class="filter-pill" id="filter-all" data-filter="all" aria-pressed="true">すべて</button>
+            <button type="button" class="filter-pill" id="filter-views" data-filter="views" aria-pressed="false">閲覧あり</button>
+            <button type="button" class="filter-pill" id="filter-clones" data-filter="clones" aria-pressed="false">クローンあり</button>
+            <button type="button" class="filter-pill" id="filter-recent" data-filter="recent" aria-pressed="false">直近7日稼働</button>
+          </div>
+        </div>
+
+        <div class="table-scroller" role="region" aria-labelledby="explorer-heading" tabindex="0">
+          <table class="data-table" id="repos-table">
+            <caption>全リポジトリの累計トラフィック一覧</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="col-cmp" title="比較対象">比較</th>
+                <th scope="col" class="col-left" data-sort-key="short" data-type="string"><button type="button" commandfor="repos-table" command="--sort" aria-description="Sortable"><span>リポジトリ</span><span class="sort-icon" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor"><path d="M6 9L2 4h8z"/></svg></span></button></th>
+                <th scope="col" class="hide-mobile">直近14日</th>
+                <th scope="col" data-sort-key="views" data-type="number" aria-sort="descending"><button type="button" commandfor="repos-table" command="--sort" aria-description="Sortable"><span>Views</span><span class="sort-icon" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor"><path d="M6 9L2 4h8z"/></svg></span></button></th>
+                <th scope="col" data-sort-key="uniques" data-type="number"><button type="button" commandfor="repos-table" command="--sort" aria-description="Sortable"><span>Unique</span><span class="sort-icon" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor"><path d="M6 9L2 4h8z"/></svg></span></button></th>
+                <th scope="col" data-sort-key="clones" data-type="number"><button type="button" commandfor="repos-table" command="--sort" aria-description="Sortable"><span>Clones</span><span class="sort-icon" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor"><path d="M6 9L2 4h8z"/></svg></span></button></th>
+                <th scope="col" class="hide-mobile" data-sort-key="unique_cloners" data-type="number"><button type="button" commandfor="repos-table" command="--sort" aria-description="Sortable"><span>U.Cloners</span><span class="sort-icon" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor"><path d="M6 9L2 4h8z"/></svg></span></button></th>
+                <th scope="col" data-sort-key="recent7Total" data-type="number"><button type="button" commandfor="repos-table" command="--sort" aria-description="Sortable"><span>直近7日</span><span class="sort-icon" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor"><path d="M6 9L2 4h8z"/></svg></span></button></th>
+                <th scope="col" class="hide-mobile" data-sort-key="days_recorded" data-type="number"><button type="button" commandfor="repos-table" command="--sort" aria-description="Sortable"><span>記録日数</span><span class="sort-icon" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor"><path d="M6 9L2 4h8z"/></svg></span></button></th>
+                <th scope="col" class="hide-mobile" data-sort-key="first_seen" data-type="string"><button type="button" commandfor="repos-table" command="--sort" aria-description="Sortable"><span>計測開始</span><span class="sort-icon" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor"><path d="M6 9L2 4h8z"/></svg></span></button></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="table-footer"><span id="repo-count-status" class="mono">--</span><span>クリックで個別グラフと日別ログを表示</span></div>
+        <div id="table-sort-status" class="sr-only" role="status"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div>毎日 00:10 JST に自動更新。日付キー上書き方式のため二重計上はなく、新規リポジトリも自動計測対象に追加されます（直近40年間保持）。</div>
+      <div>※ Unique visitors / Unique cloners は日・リポジトリ横断の重複排除不可のため延べ人数です。Views / Clones は純粋な累計です。</div>
+    </footer>
+  </div>
+
+  <!-- Native Repository Detail Modal -->
+  <dialog id="repo-dialog" class="repo-dialog" closedby="any" aria-labelledby="dialog-repo-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div class="dialog-title-wrap">
+          <h2 id="dialog-repo-title">--</h2>
+          <div class="dialog-meta" id="dialog-repo-meta"></div>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="icon-btn" id="dialog-compare-btn">比較に追加</button>
+          <a class="icon-btn" id="dialog-gh-link" href="#" target="_blank" rel="noopener">GitHub ↗</a>
+          <button type="button" class="icon-btn icon-only" id="dialog-close-btn" aria-label="詳細を閉じる">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="dialog-body">
+        <div class="dialog-kpis" id="dialog-kpis"></div>
+        <div>
+          <div class="dialog-chart-controls">
+            <div class="segmented" role="group" aria-label="詳細指標">
+              <button type="button" class="seg-btn" data-dialog-metric="views" aria-pressed="true">Views</button>
+              <button type="button" class="seg-btn" data-dialog-metric="uniques" aria-pressed="false">Unique</button>
+              <button type="button" class="seg-btn" data-dialog-metric="clones" aria-pressed="false">Clones</button>
+              <button type="button" class="seg-btn" data-dialog-metric="unique_cloners" aria-pressed="false">U.Cloners</button>
+            </div>
+            <div class="segmented" role="group" aria-label="詳細期間">
+              <button type="button" class="seg-btn" data-dialog-range="14" aria-pressed="false">14D</button>
+              <button type="button" class="seg-btn" data-dialog-range="30" aria-pressed="true">30D</button>
+              <button type="button" class="seg-btn" data-dialog-range="90" aria-pressed="false">90D</button>
+              <button type="button" class="seg-btn" data-dialog-range="365" aria-pressed="false">1Y</button>
+            </div>
+          </div>
+          <div class="dialog-chart-stage" id="dialog-chart-stage">
+            <canvas id="dialog-chart-canvas" aria-label="リポジトリ別日別推移グラフ"></canvas>
+            <div class="chart-tooltip" id="dialog-chart-tooltip" role="tooltip"></div>
+          </div>
+        </div>
+        <div class="dialog-tables-grid">
+          <div>
+            <h3 class="dialog-subhead">年別実績</h3>
+            <div class="table-scroller" tabindex="0">
+              <table class="data-table compact" id="dialog-yearly-table">
+                <caption>年別実績</caption>
+                <thead><tr><th scope="col" class="col-left">年</th><th scope="col">Views</th><th scope="col">Unique</th><th scope="col">Clones</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3 class="dialog-subhead">直近14日の日別ログ</h3>
+            <div class="table-scroller" tabindex="0">
+              <table class="data-table compact" id="dialog-recent-table">
+                <caption>直近14日ログ</caption>
+                <thead><tr><th scope="col" class="col-left">日付</th><th scope="col">Views</th><th scope="col">Unique</th><th scope="col">Clones</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="shortcuts-dialog" class="shortcuts-dialog" closedby="any" aria-labelledby="shortcuts-title">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <h2 id="shortcuts-title" style="margin:0;font-size:16px">キーボードショートカット</h2>
+      <button type="button" class="icon-btn icon-only" id="shortcuts-close-btn" aria-label="閉じる">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="shortcut-list">
+      <div class="shortcut-item"><span>リポジトリ検索にフォーカス</span><kbd>/</kbd></div>
+      <div class="shortcut-item"><span>検索クリア / モーダルを閉じる</span><kbd>Esc</kbd></div>
+      <div class="shortcut-item"><span>Views / Unique / Clones / U.Cloners 切替</span><span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></span></div>
+      <div class="shortcut-item"><span>ライト / ダークテーマ切替</span><kbd>T</kbd></div>
+      <div class="shortcut-item"><span>ショートカット一覧</span><kbd>?</kbd></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
 </body>
 </html>
