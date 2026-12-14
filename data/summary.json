@@ -1,13 +1,13 @@
 {
  "owner": "sc8z35a-collab",
- "generated_at": "2026-12-13T05:55:46.675783+00:00",
+ "generated_at": "2026-12-14T05:37:06.856911+00:00",
  "tracking_since": "2026-11-09",
  "retention_years": 40,
  "cumulative_total": {
-  "views": 484,
-  "uniques": 99,
-  "clones": 11006,
-  "unique_cloners": 4570
+  "views": 485,
+  "uniques": 100,
+  "clones": 11036,
+  "unique_cloners": 4600
  },
  "per_repo": {
   "sc8z35a-collab/-": {
@@ -17,7 +17,7 @@
    "unique_cloners": 7,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -36,7 +36,7 @@
    "unique_cloners": 12,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -54,7 +54,7 @@
    "unique_cloners": 120,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 5,
@@ -69,17 +69,17 @@
   "sc8z35a-collab/11th-world-test-200problem": {
    "views": 3,
    "uniques": 1,
-   "clones": 52,
-   "unique_cloners": 36,
-   "days_recorded": 23,
+   "clones": 53,
+   "unique_cloners": 37,
+   "days_recorded": 25,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 3,
      "uniques": 1,
-     "clones": 52,
-     "unique_cloners": 36
+     "clones": 53,
+     "unique_cloners": 37
     }
    },
    "pushed_at": "2026-11-29"
@@ -91,7 +91,7 @@
    "unique_cloners": 5,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -110,7 +110,7 @@
    "unique_cloners": 56,
    "days_recorded": 14,
    "first_seen": "2026-12-11",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 31,
@@ -120,7 +120,7 @@
     }
    },
    "language": "Kotlin",
-   "pushed_at": "2026-12-11"
+   "pushed_at": "2026-12-13"
   },
   "sc8z35a-collab/A-II": {
    "views": 7,
@@ -129,7 +129,7 @@
    "unique_cloners": 12,
    "days_recorded": 15,
    "first_seen": "2026-12-11",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 7,
@@ -139,7 +139,7 @@
     }
    },
    "language": "Kotlin",
-   "pushed_at": "2026-12-12"
+   "pushed_at": "2026-12-13"
   },
   "sc8z35a-collab/A-III": {
    "views": 1,
@@ -148,7 +148,7 @@
    "unique_cloners": 12,
    "days_recorded": 14,
    "first_seen": "2026-12-11",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 1,
@@ -167,7 +167,7 @@
    "unique_cloners": 8,
    "days_recorded": 15,
    "first_seen": "2026-12-11",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 2,
@@ -184,9 +184,9 @@
    "uniques": 0,
    "clones": 0,
    "unique_cloners": 0,
-   "days_recorded": 14,
+   "days_recorded": 15,
    "first_seen": "2026-12-13",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -203,9 +203,9 @@
    "uniques": 0,
    "clones": 0,
    "unique_cloners": 0,
-   "days_recorded": 14,
+   "days_recorded": 15,
    "first_seen": "2026-12-13",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -221,9 +221,9 @@
    "uniques": 0,
    "clones": 0,
    "unique_cloners": 0,
-   "days_recorded": 14,
+   "days_recorded": 15,
    "first_seen": "2026-12-13",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -241,7 +241,7 @@
    "unique_cloners": 8,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -260,7 +260,7 @@
    "unique_cloners": 7,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -279,7 +279,7 @@
    "unique_cloners": 15,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -299,7 +299,7 @@
    "unique_cloners": 7,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -318,7 +318,7 @@
    "unique_cloners": 28,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 1,
@@ -334,9 +334,9 @@
    "uniques": 1,
    "clones": 0,
    "unique_cloners": 0,
-   "days_recorded": 14,
+   "days_recorded": 28,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 3,
@@ -354,7 +354,7 @@
    "unique_cloners": 14,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -372,7 +372,7 @@
    "unique_cloners": 9,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 1,
@@ -391,7 +391,7 @@
    "unique_cloners": 452,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 178,
@@ -410,7 +410,7 @@
    "unique_cloners": 33,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -429,7 +429,7 @@
    "unique_cloners": 10,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -448,7 +448,7 @@
    "unique_cloners": 87,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 3,
@@ -467,7 +467,7 @@
    "unique_cloners": 76,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 3,
@@ -486,7 +486,7 @@
    "unique_cloners": 32,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 3,
@@ -504,7 +504,7 @@
    "unique_cloners": 189,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 2,
@@ -523,7 +523,7 @@
    "unique_cloners": 31,
    "days_recorded": 22,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 21,
@@ -538,17 +538,17 @@
   "sc8z35a-collab/GIFU-30KEI": {
    "views": 0,
    "uniques": 0,
-   "clones": 12,
-   "unique_cloners": 10,
-   "days_recorded": 23,
+   "clones": 14,
+   "unique_cloners": 12,
+   "days_recorded": 25,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
      "uniques": 0,
-     "clones": 12,
-     "unique_cloners": 10
+     "clones": 14,
+     "unique_cloners": 12
     }
    },
    "language": "Python",
@@ -561,7 +561,7 @@
    "unique_cloners": 18,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 1,
@@ -580,7 +580,7 @@
    "unique_cloners": 107,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 7,
@@ -599,7 +599,7 @@
    "unique_cloners": 114,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 7,
@@ -618,7 +618,7 @@
    "unique_cloners": 386,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 11,
@@ -637,7 +637,7 @@
    "unique_cloners": 120,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 2,
@@ -656,7 +656,7 @@
    "unique_cloners": 19,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -675,7 +675,7 @@
    "unique_cloners": 42,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 33,
@@ -694,7 +694,7 @@
    "unique_cloners": 24,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 3,
@@ -712,7 +712,7 @@
    "unique_cloners": 15,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -732,7 +732,7 @@
    "unique_cloners": 14,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -746,19 +746,19 @@
    "pushed_at": "2026-10-01"
   },
   "sc8z35a-collab/JP-R": {
-   "views": 5,
-   "uniques": 1,
-   "clones": 21,
-   "unique_cloners": 13,
-   "days_recorded": 14,
+   "views": 6,
+   "uniques": 2,
+   "clones": 26,
+   "unique_cloners": 18,
+   "days_recorded": 16,
    "first_seen": "2026-12-11",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
-     "views": 5,
-     "uniques": 1,
-     "clones": 21,
-     "unique_cloners": 13
+     "views": 6,
+     "uniques": 2,
+     "clones": 26,
+     "unique_cloners": 18
     }
    },
    "language": "HTML",
@@ -771,7 +771,7 @@
    "unique_cloners": 8,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -790,7 +790,7 @@
    "unique_cloners": 29,
    "days_recorded": 22,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 7,
@@ -807,9 +807,9 @@
    "uniques": 0,
    "clones": 16,
    "unique_cloners": 15,
-   "days_recorded": 23,
+   "days_recorded": 25,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -828,7 +828,7 @@
    "unique_cloners": 36,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -848,7 +848,7 @@
    "unique_cloners": 11,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -866,7 +866,7 @@
    "unique_cloners": 14,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -885,7 +885,7 @@
    "unique_cloners": 7,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -904,7 +904,7 @@
    "unique_cloners": 8,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -923,7 +923,7 @@
    "unique_cloners": 7,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -941,7 +941,7 @@
    "unique_cloners": 131,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 3,
@@ -961,7 +961,7 @@
    "unique_cloners": 236,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 44,
@@ -980,7 +980,7 @@
    "unique_cloners": 121,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 3,
@@ -995,17 +995,17 @@
   "sc8z35a-collab/RockSP-1.0": {
    "views": 0,
    "uniques": 0,
-   "clones": 7,
-   "unique_cloners": 7,
-   "days_recorded": 23,
+   "clones": 10,
+   "unique_cloners": 10,
+   "days_recorded": 25,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
      "uniques": 0,
-     "clones": 7,
-     "unique_cloners": 7
+     "clones": 10,
+     "unique_cloners": 10
     }
    },
    "language": "JavaScript",
@@ -1014,17 +1014,17 @@
   "sc8z35a-collab/Ryokuen-Horizon-1": {
    "views": 13,
    "uniques": 6,
-   "clones": 102,
-   "unique_cloners": 68,
-   "days_recorded": 23,
+   "clones": 103,
+   "unique_cloners": 69,
+   "days_recorded": 25,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 13,
      "uniques": 6,
-     "clones": 102,
-     "unique_cloners": 68
+     "clones": 103,
+     "unique_cloners": 69
     }
    },
    "language": "C++",
@@ -1037,7 +1037,7 @@
    "unique_cloners": 48,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 1,
@@ -1057,7 +1057,7 @@
    "unique_cloners": 719,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 35,
@@ -1076,7 +1076,7 @@
    "unique_cloners": 6,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -1094,7 +1094,7 @@
    "unique_cloners": 45,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -1111,9 +1111,9 @@
    "uniques": 0,
    "clones": 37,
    "unique_cloners": 27,
-   "days_recorded": 23,
+   "days_recorded": 25,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -1132,7 +1132,7 @@
    "unique_cloners": 36,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -1151,7 +1151,7 @@
    "unique_cloners": 85,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -1161,22 +1161,22 @@
     }
    },
    "language": "JavaScript",
-   "pushed_at": "2026-12-06"
+   "pushed_at": "2026-12-13"
   },
   "sc8z35a-collab/TDK-Technological-strength-2026-10-15-12-35": {
    "views": 0,
    "uniques": 0,
-   "clones": 10,
-   "unique_cloners": 9,
-   "days_recorded": 23,
+   "clones": 14,
+   "unique_cloners": 13,
+   "days_recorded": 25,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
      "uniques": 0,
-     "clones": 10,
-     "unique_cloners": 9
+     "clones": 14,
+     "unique_cloners": 13
     }
    },
    "language": "JavaScript",
@@ -1189,7 +1189,7 @@
    "unique_cloners": 13,
    "days_recorded": 22,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 1,
@@ -1207,7 +1207,7 @@
    "unique_cloners": 36,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -1226,7 +1226,7 @@
    "unique_cloners": 14,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -1245,7 +1245,7 @@
    "unique_cloners": 71,
    "days_recorded": 22,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 32,
@@ -1255,7 +1255,7 @@
     }
    },
    "language": "Python",
-   "pushed_at": "2026-12-12"
+   "pushed_at": "2026-12-13"
   },
   "sc8z35a-collab/YOAME-CANP-Opus5.5": {
    "views": 0,
@@ -1264,7 +1264,7 @@
    "unique_cloners": 11,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -1283,7 +1283,7 @@
    "unique_cloners": 33,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 4,
@@ -1301,7 +1301,7 @@
    "unique_cloners": 117,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 4,
@@ -1313,6 +1313,26 @@
    "language": "Python",
    "pushed_at": "2026-11-23"
   },
+  "sc8z35a-collab/adam-auto-evolve-lab": {
+   "views": 0,
+   "uniques": 0,
+   "clones": 0,
+   "unique_cloners": 0,
+   "days_recorded": 14,
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "yearly": {
+    "2026": {
+     "views": 0,
+     "uniques": 0,
+     "clones": 0,
+     "unique_cloners": 0
+    }
+   },
+   "language": "JavaScript",
+   "description": "30分ごとにアダムが自律進化させるブラウザゲーム NEON DRIFT EVOLVE",
+   "pushed_at": "2026-12-13"
+  },
   "sc8z35a-collab/ai-yosou-1year": {
    "views": 0,
    "uniques": 0,
@@ -1320,7 +1340,7 @@
    "unique_cloners": 50,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -1339,7 +1359,7 @@
    "unique_cloners": 7,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -1355,9 +1375,9 @@
    "uniques": 0,
    "clones": 0,
    "unique_cloners": 0,
-   "days_recorded": 24,
+   "days_recorded": 25,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -1378,7 +1398,7 @@
    "unique_cloners": 11,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -1397,7 +1417,7 @@
    "unique_cloners": 11,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -1416,7 +1436,7 @@
    "unique_cloners": 22,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -1435,7 +1455,7 @@
    "unique_cloners": 9,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -1454,7 +1474,7 @@
    "unique_cloners": 26,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -1470,17 +1490,17 @@
   "sc8z35a-collab/inaka": {
    "views": 0,
    "uniques": 0,
-   "clones": 13,
-   "unique_cloners": 11,
-   "days_recorded": 23,
+   "clones": 17,
+   "unique_cloners": 15,
+   "days_recorded": 25,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
      "uniques": 0,
-     "clones": 13,
-     "unique_cloners": 11
+     "clones": 17,
+     "unique_cloners": 15
     }
    },
    "language": "JavaScript",
@@ -1492,9 +1512,9 @@
    "uniques": 0,
    "clones": 0,
    "unique_cloners": 0,
-   "days_recorded": 24,
+   "days_recorded": 25,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -1514,7 +1534,7 @@
    "unique_cloners": 11,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -1533,7 +1553,7 @@
    "unique_cloners": 13,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -1548,17 +1568,17 @@
   "sc8z35a-collab/minecraft-gce": {
    "views": 1,
    "uniques": 1,
-   "clones": 114,
-   "unique_cloners": 68,
-   "days_recorded": 16,
+   "clones": 117,
+   "unique_cloners": 71,
+   "days_recorded": 18,
    "first_seen": "2026-12-10",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 1,
      "uniques": 1,
-     "clones": 114,
-     "unique_cloners": 68
+     "clones": 117,
+     "unique_cloners": 71
     }
    },
    "language": "Shell",
@@ -1572,7 +1592,7 @@
    "unique_cloners": 8,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -1591,7 +1611,7 @@
    "unique_cloners": 10,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -1609,7 +1629,7 @@
    "unique_cloners": 17,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -1628,7 +1648,7 @@
    "unique_cloners": 20,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -1648,7 +1668,7 @@
    "unique_cloners": 13,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 1,
@@ -1664,9 +1684,9 @@
    "uniques": 0,
    "clones": 0,
    "unique_cloners": 0,
-   "days_recorded": 14,
+   "days_recorded": 15,
    "first_seen": "2026-12-13",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -1685,7 +1705,7 @@
    "unique_cloners": 19,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -1703,9 +1723,9 @@
    "uniques": 1,
    "clones": 0,
    "unique_cloners": 0,
-   "days_recorded": 33,
+   "days_recorded": 34,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 1,
@@ -1723,7 +1743,7 @@
    "unique_cloners": 52,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
@@ -1738,17 +1758,17 @@
   "sc8z35a-collab/tabizi": {
    "views": 0,
    "uniques": 0,
-   "clones": 16,
-   "unique_cloners": 14,
-   "days_recorded": 23,
+   "clones": 20,
+   "unique_cloners": 18,
+   "days_recorded": 25,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
      "uniques": 0,
-     "clones": 16,
-     "unique_cloners": 14
+     "clones": 20,
+     "unique_cloners": 18
     }
    },
    "language": "JavaScript",
@@ -1757,17 +1777,17 @@
   "sc8z35a-collab/ugoku-utyuusen": {
    "views": 0,
    "uniques": 0,
-   "clones": 43,
-   "unique_cloners": 42,
-   "days_recorded": 23,
+   "clones": 46,
+   "unique_cloners": 45,
+   "days_recorded": 25,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 0,
      "uniques": 0,
-     "clones": 43,
-     "unique_cloners": 42
+     "clones": 46,
+     "unique_cloners": 45
     }
    },
    "language": "JavaScript",
@@ -1780,7 +1800,7 @@
    "unique_cloners": 20,
    "days_recorded": 23,
    "first_seen": "2026-12-03",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "yearly": {
     "2026": {
      "views": 1,
@@ -1993,12 +2013,18 @@
    "unique_cloners": 233
   },
   "2026-12-12": {
-   "views": 0,
-   "uniques": 0,
-   "clones": 0,
-   "unique_cloners": 0
+   "views": 1,
+   "uniques": 1,
+   "clones": 6,
+   "unique_cloners": 6
   },
   "2026-12-13": {
+   "views": 0,
+   "uniques": 0,
+   "clones": 24,
+   "unique_cloners": 24
+  },
+  "2026-12-14": {
    "views": 0,
    "uniques": 0,
    "clones": 0,
@@ -2013,18 +2039,18 @@
    "unique_cloners": 2693
   },
   "2026-12": {
-   "views": 240,
-   "uniques": 60,
-   "clones": 4354,
-   "unique_cloners": 1877
+   "views": 241,
+   "uniques": 61,
+   "clones": 4384,
+   "unique_cloners": 1907
   }
  },
  "yearly": {
   "2026": {
-   "views": 484,
-   "uniques": 99,
-   "clones": 11006,
-   "unique_cloners": 4570
+   "views": 485,
+   "uniques": 100,
+   "clones": 11036,
+   "unique_cloners": 4600
   }
  }
 }
