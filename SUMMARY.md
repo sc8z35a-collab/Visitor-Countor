@@ -2,21 +2,21 @@
 
 - アカウント: [sc8z35a-collab](https://github.com/sc8z35a-collab)
 - 記録開始日: 2026-11-09 / 保持期間: 直近40年
-- 最終更新: 2026-12-23T20:36:03.779911+00:00
+- 最終更新: 2026-12-24T20:35:13.987573+00:00
 - 一覧サイト: `docs/` (GitHub Pages) を参照
 
 ## 全リポジトリ累計
 
 - **総閲覧数 (Views): 625**
 - **総閲覧者数 (Unique visitors, 延べ): 132**
-- 総クローン数 (Clones): 12,788
-- ユニーククローン (Unique cloners, 延べ): 5,534
+- 総クローン数 (Clones): 12,792
+- ユニーククローン (Unique cloners, 延べ): 5,536
 
 ## 年別合計
 
 | 年 | Views | Unique | Clones | Unique Cloners |
 |---|---:|---:|---:|---:|
-| 2026 | 625 | 132 | 12,788 | 5,534 |
+| 2026 | 625 | 132 | 12,792 | 5,536 |
 
 ## リポジトリ別 累計
 
@@ -31,17 +31,17 @@
 | [sc8z35a-collab/Visitor-Countor](https://github.com/sc8z35a-collab/Visitor-Countor) | 32 | 1 | 149 | 119 | 33 |
 | [sc8z35a-collab/A-II](https://github.com/sc8z35a-collab/A-II) | 29 | 5 | 86 | 54 | 25 |
 | [sc8z35a-collab/GETIME-V1](https://github.com/sc8z35a-collab/GETIME-V1) | 21 | 5 | 49 | 36 | 33 |
-| [sc8z35a-collab/A-V](https://github.com/sc8z35a-collab/A-V) | 19 | 3 | 55 | 37 | 23 |
+| [sc8z35a-collab/A-V](https://github.com/sc8z35a-collab/A-V) | 19 | 3 | 55 | 37 | 24 |
 | [sc8z35a-collab/A-IV](https://github.com/sc8z35a-collab/A-IV) | 18 | 3 | 40 | 32 | 25 |
 | [sc8z35a-collab/saikotou-Forest](https://github.com/sc8z35a-collab/saikotou-Forest) | 14 | 5 | 44 | 40 | 21 |
 | [sc8z35a-collab/Ryokuen-Horizon-1](https://github.com/sc8z35a-collab/Ryokuen-Horizon-1) | 13 | 6 | 110 | 75 | 34 |
-| [sc8z35a-collab/GIT-Y4](https://github.com/sc8z35a-collab/GIT-Y4) | 12 | 9 | 950 | 405 | 34 |
+| [sc8z35a-collab/GIT-Y4](https://github.com/sc8z35a-collab/GIT-Y4) | 12 | 9 | 950 | 405 | 35 |
 | [sc8z35a-collab/GIT-Y3](https://github.com/sc8z35a-collab/GIT-Y3) | 7 | 1 | 232 | 126 | 34 |
 | [sc8z35a-collab/GIT-Y2](https://github.com/sc8z35a-collab/GIT-Y2) | 7 | 1 | 214 | 110 | 34 |
-| [sc8z35a-collab/MUSE-Developer-ADVICE](https://github.com/sc8z35a-collab/MUSE-Developer-ADVICE) | 7 | 1 | 46 | 35 | 33 |
-| [sc8z35a-collab/JP-R](https://github.com/sc8z35a-collab/JP-R) | 6 | 2 | 33 | 25 | 25 |
+| [sc8z35a-collab/MUSE-Developer-ADVICE](https://github.com/sc8z35a-collab/MUSE-Developer-ADVICE) | 7 | 1 | 46 | 35 | 34 |
+| [sc8z35a-collab/JP-R](https://github.com/sc8z35a-collab/JP-R) | 6 | 2 | 33 | 25 | 26 |
 | [sc8z35a-collab/-ONE](https://github.com/sc8z35a-collab/-ONE) | 5 | 3 | 257 | 126 | 34 |
-| [sc8z35a-collab/PHOTO-DR-](https://github.com/sc8z35a-collab/PHOTO-DR-) | 5 | 4 | 14 | 14 | 21 |
+| [sc8z35a-collab/PHOTO-DR-](https://github.com/sc8z35a-collab/PHOTO-DR-) | 5 | 4 | 14 | 14 | 22 |
 | [sc8z35a-collab/Zphone-2](https://github.com/sc8z35a-collab/Zphone-2) | 4 | 1 | 235 | 130 | 34 |
 | [sc8z35a-collab/Zcamera-1](https://github.com/sc8z35a-collab/Zcamera-1) | 4 | 1 | 40 | 36 | 34 |
 | [sc8z35a-collab/RED-Pixel-R1](https://github.com/sc8z35a-collab/RED-Pixel-R1) | 3 | 1 | 297 | 140 | 34 |
@@ -52,27 +52,27 @@
 | [sc8z35a-collab/Free-room-3](https://github.com/sc8z35a-collab/Free-room-3) | 3 | 1 | 41 | 37 | 34 |
 | [sc8z35a-collab/IF-Simulation-1](https://github.com/sc8z35a-collab/IF-Simulation-1) | 3 | 1 | 33 | 28 | 34 |
 | [sc8z35a-collab/YTDL](https://github.com/sc8z35a-collab/YTDL) | 3 | 1 | 14 | 10 | 21 |
-| [sc8z35a-collab/CH-PRO](https://github.com/sc8z35a-collab/CH-PRO) | 3 | 1 | 0 | 0 | 37 |
+| [sc8z35a-collab/CH-PRO](https://github.com/sc8z35a-collab/CH-PRO) | 3 | 1 | 0 | 0 | 38 |
 | [sc8z35a-collab/Free-room-4](https://github.com/sc8z35a-collab/Free-room-4) | 2 | 1 | 421 | 198 | 34 |
 | [sc8z35a-collab/GIT-Y5](https://github.com/sc8z35a-collab/GIT-Y5) | 2 | 1 | 253 | 123 | 34 |
 | [sc8z35a-collab/KAI-1.0](https://github.com/sc8z35a-collab/KAI-1.0) | 2 | 1 | 33 | 28 | 16 |
 | [sc8z35a-collab/minecraft-gce](https://github.com/sc8z35a-collab/minecraft-gce) | 1 | 1 | 122 | 76 | 27 |
 | [sc8z35a-collab/SENSUI-First-time](https://github.com/sc8z35a-collab/SENSUI-First-time) | 1 | 1 | 64 | 59 | 34 |
-| [sc8z35a-collab/spaceship-II-UltraCode](https://github.com/sc8z35a-collab/spaceship-II-UltraCode) | 1 | 1 | 62 | 60 | 34 |
+| [sc8z35a-collab/spaceship-II-UltraCode](https://github.com/sc8z35a-collab/spaceship-II-UltraCode) | 1 | 1 | 62 | 60 | 35 |
 | [sc8z35a-collab/adam-auto-evolve-lab](https://github.com/sc8z35a-collab/adam-auto-evolve-lab) | 1 | 1 | 51 | 34 | 23 |
 | [sc8z35a-collab/Bucket-PASS-2026](https://github.com/sc8z35a-collab/Bucket-PASS-2026) | 1 | 1 | 39 | 35 | 34 |
 | [sc8z35a-collab/zonbi-gpt6](https://github.com/sc8z35a-collab/zonbi-gpt6) | 1 | 1 | 28 | 27 | 34 |
 | [sc8z35a-collab/GIT-Y1](https://github.com/sc8z35a-collab/GIT-Y1) | 1 | 1 | 27 | 25 | 34 |
-| [sc8z35a-collab/TESTER-1](https://github.com/sc8z35a-collab/TESTER-1) | 1 | 1 | 21 | 14 | 33 |
+| [sc8z35a-collab/TESTER-1](https://github.com/sc8z35a-collab/TESTER-1) | 1 | 1 | 21 | 14 | 34 |
 | [sc8z35a-collab/private-claude-1](https://github.com/sc8z35a-collab/private-claude-1) | 1 | 1 | 20 | 15 | 34 |
 | [sc8z35a-collab/A-VI](https://github.com/sc8z35a-collab/A-VI) | 1 | 1 | 19 | 17 | 23 |
 | [sc8z35a-collab/Mizu](https://github.com/sc8z35a-collab/Mizu) | 1 | 1 | 19 | 18 | 34 |
 | [sc8z35a-collab/Cat-Clapping-Meme](https://github.com/sc8z35a-collab/Cat-Clapping-Meme) | 1 | 1 | 18 | 17 | 34 |
 | [sc8z35a-collab/A-VII](https://github.com/sc8z35a-collab/A-VII) | 1 | 1 | 17 | 17 | 23 |
 | [sc8z35a-collab/PHOTO-MAGIC-1](https://github.com/sc8z35a-collab/PHOTO-MAGIC-1) | 1 | 1 | 9 | 9 | 21 |
-| [sc8z35a-collab/space-R1](https://github.com/sc8z35a-collab/space-R1) | 1 | 1 | 0 | 0 | 43 |
+| [sc8z35a-collab/space-R1](https://github.com/sc8z35a-collab/space-R1) | 1 | 1 | 0 | 0 | 44 |
 | [sc8z35a-collab/Special-Casino-2026](https://github.com/sc8z35a-collab/Special-Casino-2026) | 0 | 0 | 1,997 | 124 | 34 |
-| [sc8z35a-collab/SR-Hi](https://github.com/sc8z35a-collab/SR-Hi) | 0 | 0 | 75 | 57 | 34 |
+| [sc8z35a-collab/SR-Hi](https://github.com/sc8z35a-collab/SR-Hi) | 0 | 0 | 75 | 57 | 35 |
 | [sc8z35a-collab/Fables5.2](https://github.com/sc8z35a-collab/Fables5.2) | 0 | 0 | 64 | 36 | 34 |
 | [sc8z35a-collab/ai-yosou-1year](https://github.com/sc8z35a-collab/ai-yosou-1year) | 0 | 0 | 61 | 57 | 34 |
 | [sc8z35a-collab/SWII](https://github.com/sc8z35a-collab/SWII) | 0 | 0 | 60 | 42 | 34 |
@@ -93,13 +93,13 @@
 | [sc8z35a-collab/GPT-5-THIUNKING-OTOKUKA](https://github.com/sc8z35a-collab/GPT-5-THIUNKING-OTOKUKA) | 0 | 0 | 25 | 24 | 34 |
 | [sc8z35a-collab/mati](https://github.com/sc8z35a-collab/mati) | 0 | 0 | 24 | 22 | 34 |
 | [sc8z35a-collab/tabizi](https://github.com/sc8z35a-collab/tabizi) | 0 | 0 | 24 | 22 | 34 |
+| [sc8z35a-collab/GIFU-30KEI](https://github.com/sc8z35a-collab/GIFU-30KEI) | 0 | 0 | 23 | 19 | 35 |
 | [sc8z35a-collab/inaka](https://github.com/sc8z35a-collab/inaka) | 0 | 0 | 23 | 21 | 34 |
 | [sc8z35a-collab/omoro](https://github.com/sc8z35a-collab/omoro) | 0 | 0 | 23 | 21 | 34 |
 | [sc8z35a-collab/ONDOKEI](https://github.com/sc8z35a-collab/ONDOKEI) | 0 | 0 | 21 | 20 | 34 |
 | [sc8z35a-collab/-APK-](https://github.com/sc8z35a-collab/-APK-) | 0 | 0 | 20 | 17 | 34 |
 | [sc8z35a-collab/TDK-Technological-strength-2026-10-15-12-35](https://github.com/sc8z35a-collab/TDK-Technological-strength-2026-10-15-12-35) | 0 | 0 | 20 | 19 | 34 |
 | [sc8z35a-collab/Flat-trail-26.10.1](https://github.com/sc8z35a-collab/Flat-trail-26.10.1) | 0 | 0 | 19 | 16 | 34 |
-| [sc8z35a-collab/GIFU-30KEI](https://github.com/sc8z35a-collab/GIFU-30KEI) | 0 | 0 | 19 | 17 | 34 |
 | [sc8z35a-collab/CH-PRO-II](https://github.com/sc8z35a-collab/CH-PRO-II) | 0 | 0 | 18 | 18 | 34 |
 | [sc8z35a-collab/NANKA](https://github.com/sc8z35a-collab/NANKA) | 0 | 0 | 18 | 17 | 34 |
 | [sc8z35a-collab/gpt6-morihora](https://github.com/sc8z35a-collab/gpt6-morihora) | 0 | 0 | 17 | 15 | 34 |
@@ -120,7 +120,7 @@
 | [sc8z35a-collab/Baro](https://github.com/sc8z35a-collab/Baro) | 0 | 0 | 9 | 9 | 34 |
 | [sc8z35a-collab/PRIVATE-2](https://github.com/sc8z35a-collab/PRIVATE-2) | 0 | 0 | 9 | 9 | 34 |
 | [sc8z35a-collab/PRIVATE-3](https://github.com/sc8z35a-collab/PRIVATE-3) | 0 | 0 | 8 | 8 | 34 |
-| [sc8z35a-collab/desktop-tutorial](https://github.com/sc8z35a-collab/desktop-tutorial) | 0 | 0 | 0 | 0 | 34 |
-| [sc8z35a-collab/kaihatusenyou-HIKOUKAI-2026](https://github.com/sc8z35a-collab/kaihatusenyou-HIKOUKAI-2026) | 0 | 0 | 0 | 0 | 34 |
+| [sc8z35a-collab/desktop-tutorial](https://github.com/sc8z35a-collab/desktop-tutorial) | 0 | 0 | 0 | 0 | 35 |
+| [sc8z35a-collab/kaihatusenyou-HIKOUKAI-2026](https://github.com/sc8z35a-collab/kaihatusenyou-HIKOUKAI-2026) | 0 | 0 | 0 | 0 | 35 |
 
 _注: Unique は日・リポジトリをまたいだ重複排除ができないため延べ人数。Views / Clones は純粋な累計。_
