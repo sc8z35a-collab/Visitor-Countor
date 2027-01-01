@@ -1,0 +1,88 @@
+{
+ "meta": {
+  "sc8z35a-collab/CH-PRO": {
+   "first_seen": "2026-12-03",
+   "last_seen": "2027-01-01",
+   "pushed_at": "2026-11-15"
+  },
+  "sc8z35a-collab/KESSAI": {
+   "first_seen": "2027-01-01",
+   "language": "TypeScript",
+   "last_seen": "2027-01-01",
+   "pushed_at": "2027-01-01"
+  },
+  "sc8z35a-collab/desktop-tutorial": {
+   "description": "GitHub Desktop tutorial repository",
+   "first_seen": "2026-12-03",
+   "language": "Shell",
+   "last_seen": "2027-01-01",
+   "private": true,
+   "pushed_at": "2026-08-27"
+  },
+  "sc8z35a-collab/kaihatusenyou-HIKOUKAI-2026": {
+   "first_seen": "2026-12-03",
+   "language": "JavaScript",
+   "last_seen": "2027-01-01",
+   "private": true,
+   "pushed_at": "2026-10-25"
+  },
+  "sc8z35a-collab/space-R1": {
+   "first_seen": "2026-12-03",
+   "last_seen": "2027-01-01",
+   "pushed_at": "2026-11-09"
+  }
+ },
+ "repos": {
+  "sc8z35a-collab/CH-PRO": {
+   "days": {
+    "2027-01-01": {
+     "clones": 0,
+     "unique_cloners": 0,
+     "uniques": 0,
+     "views": 0
+    }
+   }
+  },
+  "sc8z35a-collab/KESSAI": {
+   "days": {
+    "2027-01-01": {
+     "clones": 0,
+     "unique_cloners": 0,
+     "uniques": 0,
+     "views": 0
+    }
+   }
+  },
+  "sc8z35a-collab/desktop-tutorial": {
+   "days": {
+    "2027-01-01": {
+     "clones": 0,
+     "unique_cloners": 0,
+     "uniques": 0,
+     "views": 0
+    }
+   }
+  },
+  "sc8z35a-collab/kaihatusenyou-HIKOUKAI-2026": {
+   "days": {
+    "2027-01-01": {
+     "clones": 0,
+     "unique_cloners": 0,
+     "uniques": 0,
+     "views": 0
+    }
+   }
+  },
+  "sc8z35a-collab/space-R1": {
+   "days": {
+    "2027-01-01": {
+     "clones": 0,
+     "unique_cloners": 0,
+     "uniques": 0,
+     "views": 0
+    }
+   }
+  }
+ },
+ "year": 2027
+}
